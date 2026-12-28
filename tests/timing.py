@@ -7,6 +7,7 @@ caches, only adds time, so the fastest of several runs is the one that counts.
 
 from __future__ import annotations
 
+import sys
 import time
 from collections.abc import Callable
 
@@ -16,12 +17,20 @@ MAX_RUNS = 12
 # 256 times. The limit is the geometric mean, a factor of four from both.
 GROWTH = 16
 LIMIT = 64
+# Windows counts CPU time in steps of 15.6 ms, so short work is repeated there until
+# the total is long enough to divide.
+MIN_SECONDS = 0.25 if sys.platform == "win32" else 0.0
 
 
 def cpu_seconds(work: Callable[[], object]) -> float:
+    runs = 0
     start = time.thread_time()
-    work()
-    return time.thread_time() - start
+    while True:
+        work()
+        runs += 1
+        total = time.thread_time() - start
+        if total >= MIN_SECONDS:
+            return total / runs
 
 
 def assert_linear(work: Callable[[int], Callable[[], object]], size: int) -> float:

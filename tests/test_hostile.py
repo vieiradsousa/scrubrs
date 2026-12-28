@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import sys
 import time
 from collections.abc import Callable
 
@@ -72,14 +73,20 @@ def test_linear_time(name: str) -> None:
     assert assert_linear(work, 50_000) < 8
 
 
+# Windows counts CPU time in steps of 15.6 ms.
+CLOCK_STEP = 0.016 if sys.platform == "win32" else 0.0
+
+
 def test_thread_time_covers_the_rust_code() -> None:
     text = "x" * 1_000_000
-    wall, process = time.perf_counter(), time.process_time()
-    thread = cpu_seconds(lambda: SCRUBBER.scrub(text))
+    wall, process, thread = time.perf_counter(), time.process_time(), time.thread_time()
+    for _ in range(20 if sys.platform == "win32" else 1):
+        SCRUBBER.scrub(text)
+    thread = time.thread_time() - thread
     wall, process = time.perf_counter() - wall, time.process_time() - process
     # If the work ran on another thread, only the process would show it.
     assert thread > 0.01
-    assert 0.8 * process < thread <= wall * 1.01
+    assert 0.8 * process < thread <= wall * 1.01 + CLOCK_STEP
 
 
 def quadratic_in_python(size: int) -> Callable[[], object]:
