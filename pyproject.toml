@@ -1,0 +1,62 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "scrubrs"
+version = "0.1.0"
+description = "Deterministic redaction of structured personal data in logs and LLM prompts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
+keywords = ["redaction", "pii", "logging", "llm", "cpf", "cnpj", "iban"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/vieiradsousa/scrubrs"
+Issues = "https://github.com/vieiradsousa/scrubrs/issues"
+Changelog = "https://github.com/vieiradsousa/scrubrs/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["maturin>=1.9,<2", "pytest>=8", "mypy>=1.11", "ruff>=0.6", "python-stdnum==2.2"]
+
+[tool.maturin]
+module-name = "scrubrs._core"
+python-source = "python"
+features = ["python"]
+include = [
+    { path = "SOURCES.md", format = "sdist" },
+    { path = "CHANGELOG.md", format = "sdist" },
+    { path = "tests/*.py", format = "sdist" },
+    { path = "benches/*.py", format = "sdist" },
+]
+# Without this, a wheel left in dist/ by an earlier build would be packed.
+exclude = [{ path = "dist/**/*", format = "sdist" }]
+
+# The generated SBOM records the path of the build directory. Cargo.lock, in the
+# source distribution, lists the crates and their versions.
+[tool.maturin.sbom]
+rust = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+packages = ["scrubrs"]
+mypy_path = "python"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["python", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

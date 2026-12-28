@@ -1,0 +1,30 @@
+scrubrs
+
+The compiled extension module contains code from the Rust crates and from the
+Rust standard library listed here. Code offered under a choice that includes
+the Apache License 2.0 is used under that license, whose text is in LICENSE.
+
+Crates
+  MIT OR Apache-2.0: block-buffer, cfg-if, cmov, const-oid, cpufeatures,
+    crypto-common, ctutils, digest, getrandom, hmac, hybrid-array, libc,
+    once_cell, pyo3, pyo3-ffi, regex-automata, regex-syntax, sha2, typenum
+  Unlicense OR MIT, used under the Unlicense: memchr
+
+Rust standard library, Copyright The Rust Project Developers
+(https://thanks.rust-lang.org), MIT OR Apache-2.0. It includes:
+  compiler-builtins: Apache-2.0 WITH LLVM-exception AND (Apache-2.0 OR MIT),
+    Copyright 2003-2019 University of Illinois at Urbana-Champaign
+  addr2line, cfg-if, gimli, hashbrown, libc, object, rustc-demangle,
+    miniz_oxide: used under the Apache License 2.0
+  adler2: 0BSD OR MIT OR Apache-2.0
+  memchr: Unlicense OR MIT, used under the Unlicense
+Not all of these need to be present in a given build.
+
+Unicode data
+  regex-syntax contains tables derived from the Unicode Character Database,
+  Copyright 1991-2018 Unicode, Inc.; see licenses/Unicode-DFS.txt.
+  The Rust standard library contains such tables, Copyright 1991-2024 Unicode,
+  Inc.; see licenses/Unicode-3.0.txt.
+
+The tests use python-stdnum (LGPL-2.1-or-later) as an independent reference. It
+is not part of the package.
