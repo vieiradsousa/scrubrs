@@ -8,8 +8,6 @@ prompts. Python API, Rust core, no Python dependencies.
 > or any other free text. Its output can still contain personal data. Do not call
 > it anonymised, and do not rely on it alone to meet a legal duty.
 
-Version 0.1.0 has not been published to PyPI.
-
 ## Why
 
 `scrubadub` 2.0.1, released in September 2023, pins `textblob==0.15.3` and
@@ -29,15 +27,13 @@ as whole-text scrubbing; and matching time that is linear in the input.
 
 ## Install
 
-Build a wheel with Rust 1.88 or later and [maturin](https://www.maturin.rs):
-
 ```sh
-maturin build --release -o dist
-pip install dist/scrubrs-*.whl
+pip install scrubrs
 ```
 
-The wheel in `dist/` was built on and for macOS on Apple silicon, CPython 3.10 and
-later. **No other platform has been built or tested.**
+There are wheels for CPython 3.10 and later on Linux (x86-64 and ARM64, glibc), macOS on
+Apple silicon and Windows x86-64. The tests run on each of them. On other systems pip
+builds from source, which needs Rust 1.88 or later and has not been tested.
 
 ## Quick start
 
@@ -220,7 +216,7 @@ built-in value starts inside a match and ends after it, the rest of it becomes a
 match of its own: `4047 0743 4074 5431 0251 8794` contains two valid card numbers
 and gives `[CARD][CARD]`.
 
-The algorithms and how far each could be confirmed are in [SOURCES.md](SOURCES.md).
+The algorithms and how far each could be confirmed are in [SOURCES.md](https://github.com/vieiradsousa/scrubrs/blob/main/SOURCES.md).
 
 ## False positives
 
@@ -324,4 +320,4 @@ The tests compare every checksum with python-stdnum. All identifiers are synthet
 
 ## License
 
-Apache-2.0. See [NOTICE](NOTICE) for the Rust code in the compiled module.
+Apache-2.0. See [NOTICE](https://github.com/vieiradsousa/scrubrs/blob/main/NOTICE) for the Rust code in the compiled module.
